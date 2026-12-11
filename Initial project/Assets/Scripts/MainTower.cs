@@ -1,43 +1,39 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MainTower : MonoBehaviour
 {
     public int health = 100;
-   
-    
-    public void getDamage(int damage)
+    public int maxHealth = 100;
+
+    public Slider healthBar;
+
+    private void Start()
+    {
+        health = maxHealth;
+        healthBar.maxValue = maxHealth;
+        healthBar.value = health;
+    }
+
+    public void GetDamage(int damage)
     {
         health -= damage;
 
-        if(health <= 0)
+        if (healthBar != null)
         {
-         
-            
-          Destroy(gameObject);
+            health = Mathf.Clamp(health, 0, maxHealth);
+            healthBar.value = health;
+        }
 
+        if (health <= 0)
+        {
+            Destroy(gameObject);
 
 #if UNITY_EDITOR
             EditorApplication.isPlaying = false;
 #endif
-
         }
-
-
-    }
-    
-    
-    
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

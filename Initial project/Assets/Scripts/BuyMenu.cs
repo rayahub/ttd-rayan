@@ -1,17 +1,15 @@
 using TMPro;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class BuyMenu : MonoBehaviour
 {
-    public GameObject Canvas;
-    public GameObject[] Turretpropbs;
-    public int turretLevel;
-    public TextMeshProUGUI buttonText;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public GameObject canvas;
+    private int basicTurretLevel = 0;
+    public GameObject[] turretPrefabs;
+    public TextMeshProUGUI text;
     void Start()
     {
-        
+        canvas.SetActive(false);
     }
 
     // Update is called once per frame
@@ -19,39 +17,45 @@ public class BuyMenu : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            if(Canvas.activeSelf)
+            if (canvas.activeSelf)
             {
+                canvas.SetActive(false);
                 Time.timeScale = 1f;
                 Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;            }
+                Cursor.visible = false;
+            }
             else
             {
-                
+                canvas.SetActive(true);
+                Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
             }
         }
-        
     }
-    public void BuyTurret() {
 
-        for (int i = 0; i < Turretpropbs.Length; i++) 
+    public void BuyTurret()
+    {
+        for (int i = 0; i < turretPrefabs.Length; i++)
         {
-
-            if (i == turretLevel)
+            if(i == basicTurretLevel)
             {
-                Turretpropbs[i].SetActive(true);
+                turretPrefabs[i].SetActive(true);
             }
-           
-
             else
             {
-                Turretpropbs[i].SetActive(false);
-
-
+                turretPrefabs[i].SetActive(false);
             }
         }
+        if(basicTurretLevel < turretPrefabs.Length - 1)
+        {
+            basicTurretLevel++;
+            text.text = "Torreta NV" + (basicTurretLevel + 1);
+        }
+        else
+        {
+            text.text = "No mas niveles";
+        }
         
-
-
-
     }
 }

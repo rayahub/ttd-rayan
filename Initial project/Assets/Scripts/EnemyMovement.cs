@@ -4,7 +4,8 @@ public class EnemyMovement : MonoBehaviour
 {
     public Transform target;
     public float speed;
-    public int damage;
+    public int damage = 10;
+
     void Start()
     {
         
@@ -13,6 +14,8 @@ public class EnemyMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (target == null)
+            return;
         Vector3 direction = target.position - transform.position; 
 
         transform.position += direction.normalized * speed * Time.deltaTime;
@@ -21,13 +24,19 @@ public class EnemyMovement : MonoBehaviour
 
 
     }
-    private void OnCollisionEnter(Collision collision)
-    {     
-        if (collision.gameObject.CompareTag("MainTower"))
-        {
-            collision.gameObject.GetComponent<MainTower>().getDamage(damage);
-            Destroy(gameObject);
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (target == null)
+            return;
+        if (other.gameObject.CompareTag("MainTower"))
+        {
+            other.gameObject.GetComponent<MainTower>().GetDamage(damage);
+            Destroy(gameObject);
         }
     }
+
+    
+
+    
 }
